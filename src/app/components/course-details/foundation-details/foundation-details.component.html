@@ -14,10 +14,13 @@
     <!-- Courses Grid -->
     <div class="courses-container">
         <div class="courses-grid">
-            <div class="course-card" *ngFor="let course of foundationCourses" [style.--card-gradient]="course.gradient">
+            <div class="course-card" *ngFor="let course of foundationCourses">
                 <!-- Card Header -->
                 <div class="card-header">
                     <div class="icon-badge">{{ course.icon }}</div>
+                    <div class="card-image">
+                        <img [src]="course.image" [alt]="course.name">
+                    </div>
                     <span class="program-badge">{{ course.badge }}</span>
                 </div>
 

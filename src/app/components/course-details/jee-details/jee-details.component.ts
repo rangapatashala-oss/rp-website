@@ -11,6 +11,7 @@ interface JeeCourse {
     gradient: string;
     icon: string;
     badge: string;
+    image: string;
 }
 
 @Component({
@@ -46,7 +47,8 @@ export class JeeDetailsComponent {
             ],
             gradient: 'linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%)',
             icon: '⭐',
-            badge: 'MOST POPULAR'
+            badge: 'MOST POPULAR',
+            image: 'jee.png'
         },
         {
             id: 2,
@@ -71,7 +73,8 @@ export class JeeDetailsComponent {
             ],
             gradient: 'linear-gradient(135deg, #8B5CF6 0%, #A855F7 100%)',
             icon: '👑',
-            badge: '2-YEAR PROGRAM'
+            badge: '2-YEAR PROGRAM',
+            image: 'jee.png'
         },
         {
             id: 3,
@@ -96,7 +99,8 @@ export class JeeDetailsComponent {
             ],
             gradient: 'linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%)',
             icon: '🎯',
-            badge: '1-YEAR INTENSIVE'
+            badge: '1-YEAR INTENSIVE',
+            image: 'jee.png'
         },
         {
             id: 4,
@@ -121,7 +125,8 @@ export class JeeDetailsComponent {
             ],
             gradient: 'linear-gradient(135deg, #EF4444 0%, #F97316 100%)',
             icon: '🚀',
-            badge: 'CRASH COURSE'
+            badge: 'CRASH COURSE',
+            image: 'jee.png'
         }
     ];
 

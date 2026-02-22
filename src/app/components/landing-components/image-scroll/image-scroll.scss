@@ -23,12 +23,12 @@
 
     &::before {
         left: 0;
-        background: linear-gradient(to right, var(--surface-ground) 0%, transparent 100%);
+        background: linear-gradient(to right, var(--surface-ground) 0%, rgba(255, 253, 247, 0.8) 20%, transparent 100%);
     }
 
     &::after {
         right: 0;
-        background: linear-gradient(to left, var(--surface-ground) 0%, transparent 100%);
+        background: linear-gradient(to left, var(--surface-ground) 0%, rgba(255, 253, 247, 0.8) 20%, transparent 100%);
     }
 }
 
@@ -51,11 +51,13 @@
         width: auto;
         border-radius: 16px;
         box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        cursor: pointer;
 
         &:hover {
-            transform: scale(1.03);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+            transform: scale(1.05) perspective(1000px) rotateY(5deg) rotateX(2deg);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            z-index: 10;
         }
 
         @media (min-width: 768px) {

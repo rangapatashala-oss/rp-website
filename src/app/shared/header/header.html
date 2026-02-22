@@ -46,44 +46,8 @@
           </a>
         </li>
       </ul>
-
-      <!-- Auth buttons in mobile menu -->
-      <div class="mobile-auth-section" *ngIf="!authService.isAuthenticated()">
-        <a routerLink="/login" class="mobile-auth-btn login" (click)="closeMobileMenu()">Sign In</a>
-        <a routerLink="/register" class="mobile-auth-btn register" (click)="closeMobileMenu()">Get Started</a>
-      </div>
-
-      <!-- User info in mobile menu -->
-      <div class="mobile-user-section" *ngIf="authService.isAuthenticated()">
-        <a routerLink="/dashboard" class="mobile-auth-btn" (click)="closeMobileMenu()">
-          <i class="pi pi-home"></i> Dashboard
-        </a>
-        <button class="mobile-auth-btn logout" (click)="logout(); closeMobileMenu()">
-          <i class="pi pi-sign-out"></i> Logout
-        </button>
-      </div>
     </nav>
 
-    <!-- Desktop Auth Section -->
-    <div class="desktop-auth" *ngIf="!authService.isAuthenticated()">
-      <a routerLink="/login" class="auth-link">Sign In</a>
-      <a routerLink="/register" class="auth-btn-primary">Get Started</a>
-    </div>
-
-    <!-- User Menu (when logged in) -->
-    <div class="user-menu" *ngIf="authService.isAuthenticated()">
-      <a routerLink="/dashboard" class="dashboard-link">
-        <i class="pi pi-home"></i>
-        <span class="dashboard-text">Dashboard</span>
-      </a>
-      <button class="user-avatar-btn" (click)="logout()" title="Logout">
-        <span class="avatar-letter">{{ authService.displayName().charAt(0).toUpperCase() }}</span>
-      </button>
-    </div>
-
-    <!-- Admin Link -->
-    <a routerLink="/admin" class="admin-link" *ngIf="authService.isAdmin()">
-      <i class="pi pi-shield"></i>
-    </a>
+    <!-- Desktop Auth Section removed -->
   </div>
 </header>

@@ -13,6 +13,7 @@ interface OlympiadCourse {
     gradient: string;
     icon: string;
     badge: string;
+    image: string;
 }
 
 @Component({
@@ -45,7 +46,8 @@ export class OlympiadDetailsComponent {
             outcome: 'Students will be fully prepared to crack NTSE Stage 1 & Stage 2, qualifying for the prestigious NTSE scholarship.',
             gradient: 'linear-gradient(135deg, #F97316 0%, #FB923C 100%)',
             icon: '🏆',
-            badge: 'NTSE'
+            badge: 'NTSE',
+            image: 'personal tutoring.png'
         },
         {
             id: 2,
@@ -67,7 +69,8 @@ export class OlympiadDetailsComponent {
             outcome: 'Students will develop strong scientific reasoning skills and be ready to excel in NSO Level 1 & Level 2.',
             gradient: 'linear-gradient(135deg, #10B981 0%, #34D399 100%)',
             icon: '🔬',
-            badge: 'NSO'
+            badge: 'NSO',
+            image: 'personal tutoring.png'
         },
         {
             id: 3,
@@ -89,7 +92,8 @@ export class OlympiadDetailsComponent {
             outcome: 'Students will gain mathematical excellence and problem-solving prowess to compete at international olympiad levels.',
             gradient: 'linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%)',
             icon: '🧮',
-            badge: 'IMO'
+            badge: 'IMO',
+            image: 'personal tutoring.png'
         },
         {
             id: 4,
@@ -111,7 +115,8 @@ export class OlympiadDetailsComponent {
             outcome: 'Students will achieve excellence in English language skills and perform confidently in IEO examinations.',
             gradient: 'linear-gradient(135deg, #8B5CF6 0%, #A855F7 100%)',
             icon: '📖',
-            badge: 'IEO'
+            badge: 'IEO',
+            image: 'personal tutoring.png'
         },
         {
             id: 5,
@@ -133,7 +138,8 @@ export class OlympiadDetailsComponent {
             outcome: 'Students will be prepared to clear KVPY aptitude test and interview, securing fellowship for research career.',
             gradient: 'linear-gradient(135deg, #EC4899 0%, #F472B6 100%)',
             icon: '🎓',
-            badge: 'KVPY'
+            badge: 'KVPY',
+            image: 'personal tutoring.png'
         },
         {
             id: 6,
@@ -155,7 +161,8 @@ export class OlympiadDetailsComponent {
             outcome: 'Young learners will develop a strong foundation in science and a lifelong curiosity for learning.',
             gradient: 'linear-gradient(135deg, #06B6D4 0%, #0EA5E9 100%)',
             icon: '🌟',
-            badge: 'JUNIOR'
+            badge: 'JUNIOR',
+            image: 'personal tutoring.png'
         }
     ];
 

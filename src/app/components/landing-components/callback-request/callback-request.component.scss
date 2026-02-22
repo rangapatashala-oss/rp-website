@@ -126,7 +126,8 @@
         border-radius: 12px;
         font-size: 1rem;
         transition: all 0.3s ease;
-        background: white;
+        background: #ffffff !important;
+        color: #1a1a2e !important;
 
         &:focus {
             outline: none;
@@ -135,7 +136,7 @@
         }
 
         &::placeholder {
-            color: #9ca3af;
+            color: #94a3b8;
         }
     }
 }

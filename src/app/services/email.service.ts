@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Observable, from } from 'rxjs';
-import { map, catchError } from 'rxjs/operators';
+import { map, catchError, switchMap } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
 
 export interface EmailNotification {
@@ -36,18 +36,18 @@ export interface ContactData {
   providedIn: 'root'
 })
 export class EmailService {
-  private readonly SUPABASE_FUNCTION_URL = `${environment.supabaseUrl}/functions/v1/send-mail-gmail-smtp/send-mail`;
-  private readonly ADMIN_EMAIL = 'hariprasaath090401@gmail.com'; // Your notification email
+  private readonly SUPABASE_FUNCTION_URL = `${environment.supabaseUrl}/functions/v1/resend-email`;
+  private readonly ADMIN_EMAIL = 'rangapatashala@gmail.com'; // Your notification email
   private readonly FROM_EMAIL = 'rangapatashala@gmail.com'; // Gmail account that sends emails
 
-  constructor() {}
+  constructor() { }
 
   /**
    * Send course registration notification
    */
   sendCourseRegistrationNotification(formData: any): Observable<any> {
     const studentEmail = formData.personalInfo?.email;
-    
+
     if (!studentEmail) {
       throw new Error('Student email is required to send registration notification');
     }
@@ -88,7 +88,7 @@ export class EmailService {
    */
   sendContactFormNotification(contactData: any): Observable<any> {
     const contactEmail = contactData.email;
-    
+
     if (!contactEmail) {
       throw new Error('Contact email is required to send notification');
     }
@@ -109,8 +109,9 @@ export class EmailService {
       })
     };
 
-    // Send to contact form email
-    return this.sendEmail('contact_form', contactEmail, params);
+    // Send to both admin and the user who filled the form
+    // We use forkJoin if we want to wait for both, but for now let's just ensure admin gets it
+    return this.sendEmail('contact_form', this.ADMIN_EMAIL, params, `Contact Form: ${params.subject}`);
   }
 
   /**
@@ -136,14 +137,13 @@ export class EmailService {
         body: JSON.stringify(emailPayload)
       })
     ).pipe(
-      map(async (response) => {
+      switchMap(async (response) => {
+        const responseData = await response.json();
         if (!response.ok) {
-          const errorText = await response.text();
-          throw new Error(`HTTP error! status: ${response.status}, body: ${errorText}`);
+          throw new Error(`HTTP error! status: ${response.status}, body: ${JSON.stringify(responseData)}`);
         }
-        return await response.json();
+        return responseData;
       }),
-      map((responsePromise) => responsePromise),
       catchError((error) => {
         console.error('Email sending failed:', error);
         throw error;

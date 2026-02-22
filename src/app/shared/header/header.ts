@@ -6,7 +6,7 @@ import { ToggleSwitchModule } from 'primeng/toggleswitch';
 import { RouterModule, Router, NavigationEnd } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { MenuModule } from 'primeng/menu';
-import { AuthService } from '../../services/auth.service';
+// import { AuthService } from '../../services/auth.service';
 
 interface HubSubItem {
   label: string;
@@ -35,7 +35,7 @@ interface HubCategory {
   styleUrls: ['./header.scss']
 })
 export class MenuBarComponent {
-  authService = inject(AuthService);
+  // authService = inject(AuthService);
 
   items = [
     { label: 'Home', icon: 'pi pi-fw pi-home', routerLink: '/' },
@@ -131,7 +131,7 @@ export class MenuBarComponent {
     { label: 'Dashboard', icon: 'pi pi-home', routerLink: '/dashboard' },
     { label: 'Profile', icon: 'pi pi-user', routerLink: '/profile' },
     { separator: true },
-    { label: 'Logout', icon: 'pi pi-sign-out', command: () => this.logout() }
+    // { label: 'Logout', icon: 'pi pi-sign-out', command: () => this.logout() }
   ];
 
   @ViewChild('menuBarNav') menuBarNav!: ElementRef;
@@ -211,8 +211,10 @@ export class MenuBarComponent {
     this.themeService.toggleTheme();
   }
 
+  /*
   async logout() {
     await this.authService.signOut();
     this.router.navigate(['/']);
   }
+  */
 }

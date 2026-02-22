@@ -29,12 +29,6 @@ export class WhyChooseUsComponent {
       highlighted: true
     },
     {
-      icon: 'pi-sitemap',
-      title: 'Small Batch Sizes',
-      description: 'Personalized attention with limited students per batch for better interaction.',
-      highlighted: true
-    },
-    {
       icon: 'pi-book',
       title: 'Comprehensive Study Material',
       description: 'In-depth, regularly updated study materials designed to cover all relevant topics thoroughly.',

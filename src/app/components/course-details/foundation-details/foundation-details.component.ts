@@ -12,6 +12,7 @@ interface FoundationCourse {
     gradient: string;
     icon: string;
     badge: string;
+    image: string;
 }
 
 @Component({
@@ -41,7 +42,8 @@ export class FoundationDetailsComponent {
             cta: 'Start your child\'s learning journey the right way – Enrol for Class 6 Foundation Program',
             gradient: 'linear-gradient(135deg, #FF9A56 0%, #FFCD67 100%)',
             icon: '🌟',
-            badge: 'CLASS 6'
+            badge: 'CLASS 6',
+            image: 'personal tutoring.png'
         },
         {
             id: 2,
@@ -60,7 +62,8 @@ export class FoundationDetailsComponent {
             cta: 'Upgrade your child\'s thinking skills – Join the Class 7 Foundation Program',
             gradient: 'linear-gradient(135deg, #10B981 0%, #34D399 100%)',
             icon: '📚',
-            badge: 'CLASS 7'
+            badge: 'CLASS 7',
+            image: 'personal tutoring.png'
         },
         {
             id: 3,
@@ -79,7 +82,8 @@ export class FoundationDetailsComponent {
             cta: 'Prepare your child for academic excellence – Join the Class 8 Foundation Program',
             gradient: 'linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%)',
             icon: '🎯',
-            badge: 'CLASS 8'
+            badge: 'CLASS 8',
+            image: 'personal tutoring.png'
         },
         {
             id: 4,
@@ -98,7 +102,8 @@ export class FoundationDetailsComponent {
             cta: 'Build a strong foundation for future success – Join the Class 9 Foundation Program',
             gradient: 'linear-gradient(135deg, #8B5CF6 0%, #A855F7 100%)',
             icon: '🚀',
-            badge: 'CLASS 9'
+            badge: 'CLASS 9',
+            image: 'personal tutoring.png'
         }
     ];
 

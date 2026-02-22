@@ -103,5 +103,5 @@ export class MockCoursesService {
     return of(featuredCourses).pipe(delay(1000));
   }
 
-  summa = { "type": "contact_form", "to": "hariprasaath090401@gmail.com", "params": { "name": "R r", "email": "hariprasaath090401@gmail.com", "phone": "09629818031", "subject": "Board Exam Tutoring", "message": "dfsd", "date": "Saturday 20 September, 2025 at 01:45 pm" } }
+  summa = { "type": "contact_form", "to": "rangapatashala@gmail.com", "params": { "name": "R r", "email": "rangapatashala@gmail.com", "phone": "09629818031", "subject": "Board Exam Tutoring", "message": "dfsd", "date": "Saturday 20 September, 2025 at 01:45 pm" } }
 }

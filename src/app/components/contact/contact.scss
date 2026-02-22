@@ -378,7 +378,8 @@
     font-size: 1rem;
     font-family: inherit;
     transition: all 0.3s ease;
-    background: #fafafa;
+    background: #ffffff !important;
+    color: #1a1a2e !important;
 
     &:focus {
       outline: none;
@@ -388,7 +389,7 @@
     }
 
     &::placeholder {
-      color: #9ca3af;
+      color: #94a3b8;
     }
   }
 
@@ -403,7 +404,8 @@
     width: 100%;
     border: 2px solid #e2e8f0;
     border-radius: 12px;
-    background: #fafafa;
+    background: #ffffff !important;
+    color: #1a1a2e !important;
 
     &:hover {
       border-color: #cbd5e1;
@@ -411,6 +413,7 @@
 
     .p-select-label {
       padding: 0.85rem 1.15rem;
+      color: #1a1a2e !important;
     }
   }
 

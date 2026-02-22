@@ -19,9 +19,9 @@ Rangapatashala - Global Theme Definitions
   /* Warm White Theme */
   --surface-ground: #FFFDF7;
   /* Warm Cream Background */
-  --surface-section: #FFFFFF;
-  /* Pure White for cards/headers */
-  --surface-card: #FFFFFF;
+  --surface-section: #ffffff;
+  --surface-section-rgb: 255, 255, 255;
+  --surface-card: #f8fafc;
   --surface-overlay: #FFFFFF;
   --surface-border: #E8E4DC;
   /* Warm Gray Border */
@@ -36,6 +36,18 @@ Rangapatashala - Global Theme Definitions
   --font-family: 'Poppins', 'Helvetica Neue', sans-serif;
   --p-menubar-color: var(--text-color) !important;
   --p-inputtext-background: #FFFDF7;
+}
+
+body.dark-theme {
+  --surface-ground: #121212;
+  --surface-section: #1d1d1d;
+  --surface-section-rgb: 29, 29, 29;
+  --surface-card: #242424;
+  --surface-overlay: #2d2d2d;
+  --surface-border: rgba(255, 255, 255, 0.1);
+  --surface-hover: #2d2d2d;
+  --text-color: rgba(255, 255, 255, 0.95);
+  --text-color-secondary: rgba(255, 255, 255, 0.7);
 }
 
 /*
@@ -378,6 +390,60 @@ main.admin-route {
 .glass-card {
   background: rgba(255, 255, 255, 0.8);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 16px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface-ground);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ccd9a3;
+  border-radius: 10px;
+  border: 2px solid var(--surface-ground);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-color);
+}
+
+/*
+ * 5. Global Form Normalization
+ * ------------------------------------------
+ */
+input,
+textarea,
+select,
+.p-inputtext {
+  color: #1a1a2e !important;
+  /* Force black/dark text */
+  background-color: #ffffff !important;
+  border-color: #e2e8f0;
+
+  &::placeholder {
+    color: #94a3b8 !important;
+  }
+}
+
+/* Fix for Autofill Colors */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px white inset !important;
+  -webkit-text-fill-color: #1a1a2e !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Text Selection */
+::selection {
+  background: rgba(134, 168, 25, 0.2);
+  color: var(--primary-color);
 }

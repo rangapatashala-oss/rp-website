@@ -12,6 +12,7 @@ interface BoardCourse {
     gradient: string;
     icon: string;
     badge: string;
+    image: string;
 }
 
 @Component({
@@ -48,7 +49,8 @@ export class BoardDetailsComponent {
             ],
             gradient: 'linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%)',
             icon: '📘',
-            badge: 'CBSE'
+            badge: 'CBSE',
+            image: 'board.png'
         },
         {
             id: 2,
@@ -74,7 +76,8 @@ export class BoardDetailsComponent {
             ],
             gradient: 'linear-gradient(135deg, #10B981 0%, #34D399 100%)',
             icon: '📗',
-            badge: 'ICSE'
+            badge: 'ICSE',
+            image: 'board.png'
         },
         {
             id: 3,
@@ -100,7 +103,8 @@ export class BoardDetailsComponent {
             ],
             gradient: 'linear-gradient(135deg, #8B5CF6 0%, #A855F7 100%)',
             icon: '📙',
-            badge: 'IGCSE'
+            badge: 'IGCSE',
+            image: 'board.png'
         }
     ];
 
@@ -130,7 +134,8 @@ export class BoardDetailsComponent {
             ],
             gradient: 'linear-gradient(135deg, #F97316 0%, #FB923C 100%)',
             icon: '📕',
-            badge: 'CBSE'
+            badge: 'CBSE',
+            image: 'board.png'
         },
         {
             id: 2,
@@ -157,7 +162,8 @@ export class BoardDetailsComponent {
             ],
             gradient: 'linear-gradient(135deg, #EC4899 0%, #F472B6 100%)',
             icon: '📓',
-            badge: 'ISC'
+            badge: 'ISC',
+            image: 'board.png'
         },
         {
             id: 3,
@@ -184,7 +190,8 @@ export class BoardDetailsComponent {
             ],
             gradient: 'linear-gradient(135deg, #06B6D4 0%, #0EA5E9 100%)',
             icon: '📔',
-            badge: 'AS & A LEVEL'
+            badge: 'AS & A LEVEL',
+            image: 'board.png'
         }
     ];
 

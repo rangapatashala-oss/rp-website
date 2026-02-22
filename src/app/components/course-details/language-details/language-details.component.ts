@@ -12,6 +12,7 @@ interface LanguageCourse {
     gradient: string;
     icon: string;
     badge: string;
+    image: string;
 }
 
 @Component({
@@ -40,7 +41,8 @@ export class LanguageDetailsComponent {
             outcome: 'By the end of this course, students will be able to read, write, and speak Hindi confidently and effectively.',
             gradient: 'linear-gradient(135deg, #F97316 0%, #FB923C 100%)',
             icon: '🇮🇳',
-            badge: 'HINDI'
+            badge: 'HINDI',
+            image: 'personal tutoring.png'
         },
         {
             id: 2,
@@ -58,7 +60,8 @@ export class LanguageDetailsComponent {
             outcome: 'By the end of this course, students will be able to read, write, and speak English fluently and with confidence.',
             gradient: 'linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%)',
             icon: '📚',
-            badge: 'ENGLISH'
+            badge: 'ENGLISH',
+            image: 'personal tutoring.png'
         }
     ];
 

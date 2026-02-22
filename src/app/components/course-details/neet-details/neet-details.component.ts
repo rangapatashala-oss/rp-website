@@ -11,6 +11,7 @@ interface NeetCourse {
     gradient: string;
     icon: string;
     badge: string;
+    image: string;
 }
 
 @Component({
@@ -46,7 +47,8 @@ export class NeetDetailsComponent {
             ],
             gradient: 'linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%)',
             icon: '⭐',
-            badge: 'MOST POPULAR'
+            badge: 'MOST POPULAR',
+            image: 'neet.png'
         },
         {
             id: 2,
@@ -71,7 +73,8 @@ export class NeetDetailsComponent {
             ],
             gradient: 'linear-gradient(135deg, #667EEA 0%, #764BA2 100%)',
             icon: '👑',
-            badge: '2-YEAR PROGRAM'
+            badge: '2-YEAR PROGRAM',
+            image: 'neet.png'
         },
         {
             id: 3,
@@ -96,7 +99,8 @@ export class NeetDetailsComponent {
             ],
             gradient: 'linear-gradient(135deg, #11998E 0%, #38EF7D 100%)',
             icon: '🎯',
-            badge: '1-YEAR INTENSIVE'
+            badge: '1-YEAR INTENSIVE',
+            image: 'neet.png'
         },
         {
             id: 4,
@@ -121,7 +125,8 @@ export class NeetDetailsComponent {
             ],
             gradient: 'linear-gradient(135deg, #F093FB 0%, #F5576C 100%)',
             icon: '🚀',
-            badge: 'CRASH COURSE'
+            badge: 'CRASH COURSE',
+            image: 'neet.png'
         }
     ];
 
