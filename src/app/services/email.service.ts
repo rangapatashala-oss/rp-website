@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable, from } from 'rxjs';
+import { Observable, from, forkJoin } from 'rxjs';
 import { map, catchError, switchMap } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
 
@@ -36,7 +36,7 @@ export interface ContactData {
   providedIn: 'root'
 })
 export class EmailService {
-  private readonly SUPABASE_FUNCTION_URL = `${environment.supabaseUrl}/functions/v1/resend-email`;
+  private readonly SUPABASE_FUNCTION_URL = `${environment.supabaseUrl}/functions/v1/send-mail-gmail-smtp/send-mail`;
   private readonly ADMIN_EMAIL = 'rangapatashala@gmail.com'; // Your notification email
   private readonly FROM_EMAIL = 'rangapatashala@gmail.com'; // Gmail account that sends emails
 
@@ -79,8 +79,11 @@ export class EmailService {
       additionalInfo: (formData as any).additionalInfo
     };
 
-    // Send to student email
-    return this.sendEmail('course_registration', studentEmail, params);
+    // Send to both student and admin
+    return forkJoin({
+      student: this.sendEmail('course_registration', studentEmail, params),
+      admin: this.sendCourseRegistrationToAdmin(formData)
+    });
   }
 
   /**
@@ -109,9 +112,11 @@ export class EmailService {
       })
     };
 
-    // Send to both admin and the user who filled the form
-    // We use forkJoin if we want to wait for both, but for now let's just ensure admin gets it
-    return this.sendEmail('contact_form', this.ADMIN_EMAIL, params, `Contact Form: ${params.subject}`);
+    // Send to both contact form user and admin
+    return forkJoin({
+      user: this.sendEmail('contact_form', contactEmail, params),
+      admin: this.sendContactFormToAdmin(contactData)
+    });
   }
 
   /**
@@ -184,7 +189,7 @@ export class EmailService {
     };
 
     // Send to admin email for internal notification
-    return this.sendEmail('course_registration', this.ADMIN_EMAIL, params);
+    return this.sendEmail('admin_course_registration', this.ADMIN_EMAIL, params);
   }
 
   /**
@@ -208,7 +213,7 @@ export class EmailService {
     };
 
     // Send to admin email for internal notification
-    return this.sendEmail('contact_form', this.ADMIN_EMAIL, params);
+    return this.sendEmail('admin_contact_form', this.ADMIN_EMAIL, params);
   }
 
   /**
